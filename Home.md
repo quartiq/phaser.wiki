@@ -13,8 +13,8 @@ The tones can be upconverted to a desired RF window using a combination of two d
 
 All of the settings in the digital signal path can be changed with deterministic latency. Therefore phase relations between the tones can be conserved over changes in frequency/phase.
 
+Care has to be taken when choosing tone/upconverter frequencies to not create a configuration that cannot be synthesized correctly. There are several places where the signal is filtered and therefore attenuated in the transition bands. Additionally the signal can alias back to another place in the spectrum if a frequency would be higher than the Nyquist frequency. Signal overflow can happen at the summation of the tones if each tone already occupies a large dynamic range with no headroom.
+
 The DSP part achieves ~80 dB SNR for a single tone.
 
-maybe TODO: analog performance. 
-
-Care has to be taken when choosing tone/upconverter frequencies to not create a configuration that cannot be synthesized correctly. There are several places where the signal is filtered and therefore attenuated in the transition bands. Additionally the signal can alias back to another place in the spectrum if a frequency would be higher than the niquist frequency. Signal overflow can happen at the summation of the tones if each tone already occupies a large dynamic range with no headroom.
+The wiki for the STFT pulse generator can be found [here](https://github.com/quartiq/phaser/wiki/STFT-Pulse-Generator).
