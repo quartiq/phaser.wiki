@@ -3,8 +3,8 @@
 
 Novel and future approaches for Mølmer-Sørensen-style or geometric phase
 gates can require complex pulse spectra on several frequency bands. The STFT pulse generator
-is designed to synthesize such spectra and emit the pulses with precise timing.
-The tone amplitude, frequency and phase relations can all be specified to a high precision.
+is designed to synthesize such spectra and emit the pulses with deterministic timing.
+The tone amplitude, frequency and phase relations can all be specified with high precision.
 
 The architecture makes use of a number of combined signal sources with several
 Intermediate Frequencies (IFs). By modulating complex signals onto a final analog
@@ -15,7 +15,9 @@ customizable tone-spacing can be placed in a 400MHz window. This window
 can itself be placed somewhere within [−400, 400]MHz from the [0.3, 4.8]GHz
 carrier. This combination allows for a spectral composition in which carrier leakage
 and I/Q imbalance artifacts will show up far away from the desired spectral
-components.
+components. The following shows an exemplary output of the device on a spectrum analyzer:
+
+<img src="https://user-images.githubusercontent.com/17088194/113716519-fc0a9e00-96ea-11eb-9376-9cb9780a85b8.png" width="880">
 
 
 ## Functional Description
@@ -24,7 +26,8 @@ The high level block diagram depicts the main signal processing blocks with the 
 
 The outputs of the STFT branches are summed up and then multiplied with the output of the window signal path. As the window path is only real-valued, real and complex signal parts of the branches are both multiplied by the same signal. The window features the same block-FFT core as the branches with the imaginary time-domain output being discarded. The real part is interpolated by another interpolator with a maximum rate-change of K=8192. This window can be gated and triggered with deterministic latency. After being transferred to the DAC, the signal is interpolated again to 1GSps and upconverted by f_1 = [-500, 500]MHz. The DAC then converts the real and complex signals to the analog domain and drives the I and Q inputs of a final, analog I/Q modulator. The RF input of the modulator is fed by a Phase-Locked Loop (PLL) that can synthesize a frequency in the f_2 = [0.3,4.8]GHz range.
 
-![Block_Diagram](https://user-images.githubusercontent.com/17088194/112854461-2b4b5a80-90ae-11eb-874d-83355e1254fc.png)
+<img src="https://user-images.githubusercontent.com/17088194/112854461-2b4b5a80-90ae-11eb-874d-83355e1254fc.png" width="880">
+
 
 
 
